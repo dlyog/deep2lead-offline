@@ -1,0 +1,65 @@
+/* Quantum Interaction Lab — educational mock panel (purple = "simulated"). */
+.ql-panel { margin-top: 16px; border-top: 1px dashed rgba(176, 133, 224, 0.3); padding-top: 12px; }
+
+.ql-head { display: flex; align-items: center; gap: 10px; }
+.ql-atom { font-size: 20px; filter: drop-shadow(0 0 6px rgba(176, 133, 224, 0.6)); }
+.ql-head-txt b { color: #eaf6ff; font-size: 13.5px; }
+.ql-head-txt small { display: block; color: #cbaef0; font-size: 10.5px; }
+.ql-toggle { margin-left: auto; position: relative; display: inline-block; width: 42px; height: 22px; }
+.ql-toggle input { opacity: 0; width: 0; height: 0; }
+.ql-slider { position: absolute; inset: 0; cursor: pointer; border-radius: 22px;
+  background: rgba(255, 255, 255, 0.12); transition: 0.2s; }
+.ql-slider::before { content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px;
+  border-radius: 50%; background: #d6e6f2; transition: 0.2s; }
+.ql-toggle input:checked + .ql-slider { background: rgba(176, 133, 224, 0.6); }
+.ql-toggle input:checked + .ql-slider::before { transform: translateX(20px); background: #fff; }
+
+.ql-body { margin-top: 10px; }
+.ql-teaser { font-size: 12.5px; color: #b7c8d8; line-height: 1.55; }
+.ql-teaser a, .ql-learn a { color: #cbaef0; }
+
+.ql-banner { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.03em;
+  color: #cbaef0; background: rgba(176, 133, 224, 0.16); border: 1px solid rgba(176, 133, 224, 0.35);
+  padding: 4px 10px; border-radius: 6px; margin-bottom: 12px; }
+
+/* Four comparators */
+.ql-compare { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+@media (max-width: 620px) { .ql-compare { grid-template-columns: repeat(2, 1fr); } }
+.ql-cell { border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 9px; padding: 10px 12px;
+  display: flex; flex-direction: column; gap: 2px; background: rgba(255, 255, 255, 0.02); }
+.ql-cell-t { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; color: #7f97ad; }
+.ql-cell-v { font-size: 15px; font-weight: 700; color: #eaf6ff; font-variant-numeric: tabular-nums; }
+.ql-cell-s { font-size: 10px; color: #6a8195; }
+.ql-cell--ai      { border-color: rgba(0, 242, 255, 0.3); }
+.ql-cell--quantum { border-color: rgba(176, 133, 224, 0.45); background: rgba(176, 133, 224, 0.06); }
+.ql-cell--quantum .ql-cell-v { color: #cbaef0; }
+.ql-cell--exp .ql-cell-v, .ql-cell--dock .ql-cell-v { color: #9aa8b5; font-size: 12.5px; }
+
+.ql-note { font-size: 11.5px; color: #8fa2b4; line-height: 1.5; margin: 10px 0 14px; }
+
+.ql-region h5, .ql-conv h5, .ql-why h5, .ql-approx h5 {
+  margin: 0 0 8px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+  color: #7f97ad; }
+.ql-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+.ql-chip { font-size: 11px; color: #b7c8d8; background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 999px; padding: 3px 10px; }
+.ql-chip b { color: #eaf6ff; }
+
+.ql-conv { margin-bottom: 16px; }
+.ql-conv canvas { max-width: 100%; }
+.ql-conv-foot { font-size: 11px; color: #8fa2b4; margin-top: 6px; }
+.ql-conv-foot b { color: #cbaef0; }
+
+.ql-why { margin-bottom: 14px; }
+.ql-why p { font-size: 12.5px; line-height: 1.6; color: #b7c8d8; margin: 0; }
+
+.ql-approx { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 8px; }
+@media (max-width: 620px) { .ql-approx { grid-template-columns: 1fr; } }
+.ql-approx ul { margin: 0; padding-left: 16px; }
+.ql-approx li { font-size: 11px; color: #9aa8b5; line-height: 1.5; }
+.ql-applic { font-size: 11.5px; color: #8fa2b4; margin: 4px 0 12px; }
+.ql-applic b { color: #cbaef0; }
+
+.ql-disc { padding: 10px 12px; border-radius: 8px; font-size: 10.5px; line-height: 1.5; color: #b9c6d6;
+  background: rgba(176, 133, 224, 0.08); border-left: 3px solid rgba(176, 133, 224, 0.5); }
+.ql-learn { margin: 12px 0 0; font-size: 12px; }

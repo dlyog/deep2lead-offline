@@ -1,0 +1,116 @@
+/* Dashboard — experiment cards with checkboxes and bulk delete */
+
+.exp-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  box-shadow: var(--shadow);
+  transition: border-color .15s, box-shadow .15s;
+}
+.exp-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+}
+.exp-card.selected {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.exp-card-check {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+
+.exp-card-body {
+  margin-left: 28px;
+}
+
+.exp-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.exp-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-delete {
+  background: transparent;
+  border: 1px solid #fca5a5;
+  color: var(--danger);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: .78rem;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.btn-delete:hover {
+  background: #fff5f5;
+  border-color: var(--danger);
+}
+
+/* Bulk toolbar */
+.bulk-toolbar {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  background: var(--accent-light);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 8px 14px;
+  margin-bottom: 12px;
+  font-size: .85rem;
+  color: var(--text);
+}
+.bulk-toolbar.visible { display: flex; }
+.bulk-toolbar .sel-count { font-weight: 600; color: var(--accent); }
+.bulk-toolbar button { margin-left: auto; }
+
+.select-all-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .8rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+.select-all-row input { accent-color: var(--accent); cursor: pointer; }
+
+/* Confirm modal */
+.del-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.del-modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px 32px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+.del-modal h3 { font-size: 1.05rem; margin-bottom: 10px; color: var(--text); }
+.del-modal p  { font-size: .85rem; color: var(--text-muted); margin-bottom: 22px; line-height: 1.5; }
+.del-modal-btns { display: flex; gap: 10px; justify-content: center; }

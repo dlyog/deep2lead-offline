@@ -1,0 +1,158 @@
+/* Scientific Scorecard — multi-objective candidate evaluation panel.
+   Layered onto the PathoHunt-3D battle screen; matches the dark + cyan palette.
+   Educational research visualization — never a clinical readout. */
+
+.eval-scorecard {
+  margin: 14px 0 0;
+  border: 1px solid rgba(0, 242, 255, 0.22);
+  border-radius: 12px;
+  background: linear-gradient(155deg, rgba(6, 16, 30, 0.96) 0%, rgba(10, 22, 38, 0.95) 100%);
+  color: #d6e6f2;
+  font-size: 13px;
+  overflow: hidden;
+}
+
+/* Collapsible header ------------------------------------------------------- */
+.eval-sc-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+}
+.eval-sc-head:hover { background: rgba(0, 242, 255, 0.05); }
+.eval-sc-caret {
+  transition: transform 0.2s ease;
+  color: #00f2ff;
+  font-size: 12px;
+  flex: 0 0 auto;
+}
+.eval-scorecard.is-open .eval-sc-caret { transform: rotate(90deg); }
+.eval-sc-title { font-weight: 700; letter-spacing: 0.02em; color: #eaf6ff; }
+.eval-sc-title small { display: block; font-weight: 400; color: #7f97ad; font-size: 11px; letter-spacing: 0; }
+
+.eval-sc-lead {
+  margin-left: auto;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+.eval-sc-lead b { font-size: 22px; color: #00f2ff; font-variant-numeric: tabular-nums; }
+.eval-sc-lead span { font-size: 11px; color: #7f97ad; }
+
+.eval-sc-headbadges { display: flex; gap: 6px; flex: 0 0 auto; }
+
+/* Body (hidden until open) ------------------------------------------------- */
+.eval-sc-body { display: none; padding: 4px 16px 16px; }
+.eval-scorecard.is-open .eval-sc-body { display: block; }
+
+.eval-sc-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) 1fr;
+  gap: 18px;
+  align-items: start;
+}
+@media (max-width: 720px) { .eval-sc-grid { grid-template-columns: 1fr; } }
+
+.eval-sc-radar-wrap { min-height: 240px; position: relative; }
+.eval-sc-radar-wrap canvas { max-width: 100%; }
+
+/* Summary chips ------------------------------------------------------------ */
+.eval-sc-summary { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+.eval-sc-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: 999px; font-size: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.03);
+  color: #b7c8d8;
+}
+.eval-sc-chip b { color: #eaf6ff; font-variant-numeric: tabular-nums; }
+
+/* Category bars ------------------------------------------------------------ */
+.eval-sc-cats { display: flex; flex-direction: column; gap: 7px; }
+.eval-sc-cat { display: grid; grid-template-columns: 140px 1fr 40px; gap: 8px; align-items: center; }
+.eval-sc-cat-label { font-size: 11.5px; color: #a9bccd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.eval-sc-cat-label i { color: #6a8195; font-style: normal; font-size: 10px; }
+.eval-sc-track { height: 8px; border-radius: 5px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
+.eval-sc-fill { height: 100%; border-radius: 5px; background: linear-gradient(90deg, #1c6f8c, #00f2ff); }
+.eval-sc-cat-val { font-size: 11px; text-align: right; color: #cfe2f0; font-variant-numeric: tabular-nums; }
+.eval-sc-cat--na .eval-sc-track { opacity: 0.35; }
+.eval-sc-cat--na .eval-sc-cat-val { color: #6a8195; }
+
+/* Status badges ------------------------------------------------------------ */
+.eval-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 700;
+  white-space: nowrap; letter-spacing: 0.02em;
+}
+.eval-badge--pass        { background: rgba(63, 185, 80, 0.16);  color: #6fd58a; }
+.eval-badge--warning     { background: rgba(245, 166, 35, 0.16); color: #f0b44a; }
+.eval-badge--fail        { background: rgba(255, 62, 62, 0.16);  color: #ff7b7b; }
+.eval-badge--unavailable { background: rgba(139, 148, 158, 0.14); color: #9aa8b5; }
+.eval-badge--simulated   { background: rgba(176, 133, 224, 0.18); color: #cbaef0; }
+.eval-badge--pareto      { background: rgba(0, 242, 255, 0.14);  color: #00f2ff; }
+
+/* Detail table ------------------------------------------------------------- */
+.eval-sc-detail { margin-top: 16px; }
+.eval-sc-toggle-detail {
+  background: none; border: 1px solid rgba(0, 242, 255, 0.25); color: #8fd6e0;
+  border-radius: 7px; padding: 5px 12px; font-size: 11.5px; cursor: pointer;
+}
+.eval-sc-toggle-detail:hover { background: rgba(0, 242, 255, 0.08); }
+
+.eval-sc-catgroup { margin-top: 12px; }
+.eval-sc-catgroup h5 {
+  margin: 0 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+  color: #7f97ad; border-bottom: 1px solid rgba(255, 255, 255, 0.06); padding-bottom: 4px;
+}
+.eval-sc-row {
+  display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center;
+  padding: 6px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+.eval-sc-row:last-child { border-bottom: none; }
+.eval-sc-row-name { font-size: 12px; color: #d6e6f2; }
+.eval-sc-row-name small { display: block; color: #6a8195; font-size: 10.5px; }
+.eval-sc-row-val { font-size: 12px; color: #cfe2f0; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+
+/* Simulated patient compatibility heatmap (Phase 4) ------------------------ */
+.eval-sc-patient-wrap { margin-top: 16px; }
+.eval-pt-title {
+  margin: 0 0 8px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+  color: #7f97ad; border-bottom: 1px solid rgba(255, 255, 255, 0.06); padding-bottom: 4px;
+}
+.eval-pt-title span {
+  margin-left: 6px; font-size: 9.5px; letter-spacing: 0.04em; color: #cbaef0;
+  background: rgba(176, 133, 224, 0.16); padding: 1px 6px; border-radius: 5px;
+}
+.eval-pt-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px;
+}
+.eval-pt-cell {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 7px;
+  padding: 8px 10px; border-radius: 8px; cursor: default;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.eval-pt-emoji { font-size: 14px; }
+.eval-pt-name { font-size: 11px; color: #d6e6f2; line-height: 1.25; }
+.eval-pt-val { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.eval-pt--favorable   { background: rgba(63, 185, 80, 0.14);  border-color: rgba(63, 185, 80, 0.3); }
+.eval-pt--favorable   .eval-pt-val { color: #6fd58a; }
+.eval-pt--caution     { background: rgba(245, 166, 35, 0.13); border-color: rgba(245, 166, 35, 0.3); }
+.eval-pt--caution     .eval-pt-val { color: #f0b44a; }
+.eval-pt--poor        { background: rgba(255, 62, 62, 0.13);  border-color: rgba(255, 62, 62, 0.3); }
+.eval-pt--poor        .eval-pt-val { color: #ff7b7b; }
+.eval-pt--unavailable { background: rgba(139, 148, 158, 0.1); }
+.eval-pt--unavailable .eval-pt-val { color: #9aa8b5; }
+
+/* Disclaimer --------------------------------------------------------------- */
+.eval-sc-disclaimer {
+  margin-top: 14px; padding: 10px 12px; border-radius: 8px;
+  background: rgba(176, 133, 224, 0.08); border-left: 3px solid rgba(176, 133, 224, 0.5);
+  font-size: 11px; line-height: 1.5; color: #b9c6d6;
+}

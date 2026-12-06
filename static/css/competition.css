@@ -1,0 +1,299 @@
+/* ── Competition page ────────────────────────────────────── */
+.comp-page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+}
+
+.comp-page-header {
+  margin-bottom: 32px;
+}
+
+.comp-page-title {
+  font-family: 'Courier New', monospace;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #4dd9ec;
+  letter-spacing: 0.08em;
+  margin: 0 0 6px;
+}
+
+.comp-page-sub {
+  font-size: 0.82rem;
+  color: rgba(146, 189, 212, 0.55);
+}
+
+/* ── Create form ─────────────────────────────────────────── */
+.comp-create-card {
+  background: rgba(77, 217, 236, 0.04);
+  border: 1px solid rgba(77, 217, 236, 0.18);
+  border-radius: 12px;
+  padding: 24px 26px;
+  margin-bottom: 36px;
+}
+
+.comp-create-title {
+  font-family: 'Courier New', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: #4dd9ec;
+  margin-bottom: 18px;
+}
+
+.comp-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.comp-form-full { grid-column: 1 / -1; }
+
+.comp-label {
+  display: block;
+  font-size: 0.7rem;
+  color: rgba(146, 189, 212, 0.6);
+  letter-spacing: 0.06em;
+  margin-bottom: 5px;
+  font-family: 'Courier New', monospace;
+}
+
+.comp-input,
+.comp-textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(77, 217, 236, 0.2);
+  border-radius: 7px;
+  color: #e2e8f0;
+  font-family: 'Courier New', monospace;
+  font-size: 0.82rem;
+  padding: 9px 12px;
+  box-sizing: border-box;
+  transition: border-color 0.15s;
+}
+
+.comp-input:focus,
+.comp-textarea:focus {
+  outline: none;
+  border-color: rgba(77, 217, 236, 0.5);
+}
+
+.comp-textarea {
+  resize: vertical;
+  min-height: 64px;
+}
+
+.comp-submit-btn {
+  background: #4dd9ec;
+  color: #000;
+  border: none;
+  border-radius: 7px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 10px 24px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: opacity 0.15s;
+}
+
+.comp-submit-btn:hover { opacity: 0.85; }
+
+.comp-create-hint {
+  font-size: 0.72rem;
+  color: rgba(146, 189, 212, 0.4);
+  margin-top: 10px;
+}
+
+.comp-signin-nudge {
+  font-size: 0.8rem;
+  color: rgba(146, 189, 212, 0.5);
+  padding: 10px 0;
+}
+
+.comp-signin-nudge a { color: #4dd9ec; }
+
+/* ── Competition list ────────────────────────────────────── */
+.comp-section-label {
+  font-family: 'Courier New', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: rgba(146, 189, 212, 0.4);
+  margin-bottom: 14px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(77, 217, 236, 0.1);
+}
+
+.comp-empty {
+  color: rgba(146, 189, 212, 0.35);
+  font-size: 0.82rem;
+  padding: 20px 0;
+  font-family: 'Courier New', monospace;
+}
+
+.comp-card {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(77, 217, 236, 0.12);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  cursor: pointer;
+  transition: border-color 0.18s, background 0.18s;
+}
+
+.comp-card:hover {
+  border-color: rgba(77, 217, 236, 0.3);
+  background: rgba(77, 217, 236, 0.04);
+}
+
+.comp-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.comp-card-name {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  flex: 1;
+}
+
+.comp-status-badge {
+  font-family: 'Courier New', monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+
+.comp-status-active {
+  background: rgba(74, 222, 128, 0.12);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  color: #4ade80;
+}
+
+.comp-status-upcoming {
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: #f59e0b;
+}
+
+.comp-status-ended {
+  background: rgba(146, 189, 212, 0.06);
+  border: 1px solid rgba(146, 189, 212, 0.15);
+  color: rgba(146, 189, 212, 0.4);
+}
+
+.comp-card-desc {
+  font-size: 0.8rem;
+  color: rgba(146, 189, 212, 0.55);
+  margin-bottom: 10px;
+  line-height: 1.45;
+}
+
+.comp-card-meta {
+  display: flex;
+  gap: 18px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.68rem;
+  color: rgba(146, 189, 212, 0.4);
+}
+
+/* ── Leaderboard panel ───────────────────────────────────── */
+.comp-lb-panel {
+  margin-top: 16px;
+  border-top: 1px solid rgba(77, 217, 236, 0.1);
+  padding-top: 14px;
+  display: none;
+}
+
+.comp-lb-panel.open { display: block; }
+
+.comp-lb-title {
+  font-family: 'Courier New', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: #4dd9ec;
+  margin-bottom: 10px;
+}
+
+.comp-lb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.comp-lb-table th {
+  font-family: 'Courier New', monospace;
+  font-size: 0.6rem;
+  color: rgba(146, 189, 212, 0.4);
+  letter-spacing: 0.08em;
+  text-align: left;
+  padding: 4px 8px;
+  border-bottom: 1px solid rgba(77, 217, 236, 0.1);
+}
+
+.comp-lb-table td {
+  padding: 7px 8px;
+  color: #92bdd4;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.comp-lb-table tr:first-child td { color: #f59e0b; font-weight: 600; }
+.comp-lb-table tr:nth-child(2) td { color: #94a3b8; }
+.comp-lb-table tr:nth-child(3) td { color: #cd7f32; }
+
+.comp-lb-loading {
+  font-family: 'Courier New', monospace;
+  font-size: 0.72rem;
+  color: rgba(146, 189, 212, 0.4);
+  padding: 10px 0;
+}
+
+/* ── Join button ─────────────────────────────────────────── */
+.comp-join-row {
+  margin: 12px 0 4px;
+}
+
+.comp-join-btn {
+  display: inline-block;
+  font-family: 'Courier New', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 7px 20px;
+  border-radius: 6px;
+  border: 1px solid rgba(77, 217, 236, 0.5);
+  background: rgba(77, 217, 236, 0.08);
+  color: #4dd9ec;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.18s, border-color 0.18s;
+}
+.comp-join-btn:hover:not(:disabled) {
+  background: rgba(77, 217, 236, 0.18);
+  border-color: #4dd9ec;
+}
+.comp-join-enrolled {
+  border-color: rgba(74, 222, 128, 0.5) !important;
+  background: rgba(74, 222, 128, 0.08) !important;
+  color: #4ade80 !important;
+  cursor: default !important;
+}
+.comp-join-disabled {
+  border-color: rgba(146, 189, 212, 0.2) !important;
+  background: transparent !important;
+  color: rgba(146, 189, 212, 0.3) !important;
+  cursor: not-allowed !important;
+}
+
+/* ── Participant count ───────────────────────────────────── */
+.comp-participant-count {
+  font-family: 'Courier New', monospace;
+  font-size: 0.72rem;
+  color: rgba(146, 189, 212, 0.5);
+}
+

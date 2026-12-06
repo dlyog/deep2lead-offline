@@ -1,0 +1,10 @@
+# build scratch
+_raw.html
+*.pyc
+__pycache__/
+.DS_Store
+
+# local competition state + the server's own venv
+mcp/submissions.json
+mcp/venv/
+.run/

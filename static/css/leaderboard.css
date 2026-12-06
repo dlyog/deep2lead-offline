@@ -1,0 +1,194 @@
+.lb-root {
+  padding: 8px 0 48px;
+  font-family: var(--font-body);
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+.lb-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.lb-title-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.lb-trophy { font-size: 2.2rem; line-height: 1; }
+
+.lb-title {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  margin: 0;
+  text-shadow: 0 0 18px rgba(77,217,236,0.35);
+}
+
+.lb-subtitle {
+  font-size: 0.77rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  margin-top: 3px;
+}
+
+.lb-your-name {
+  font-size: 0.76rem;
+  font-family: var(--font-mono);
+  color: var(--accent);
+  background: var(--accent-light);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px 14px;
+  align-self: center;
+  letter-spacing: 0.05em;
+}
+
+/* ── Tabs ───────────────────────────────────────────────── */
+.lb-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.lb-tab {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  padding: 6px 13px;
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.07em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.lb-tab:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.lb-tab.lb-tab-active {
+  background: var(--accent-light);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.lb-tab-emoji { font-size: 0.9em; }
+.lb-tab-name { display: none; }
+
+@media (min-width: 560px) { .lb-tab-name { display: inline; } }
+
+/* ── Panel states ───────────────────────────────────────── */
+.lb-loading,
+.lb-empty {
+  text-align: center;
+  padding: 56px 20px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+}
+
+/* ── Table ──────────────────────────────────────────────── */
+.lb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.lb-table th {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.lb-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  vertical-align: middle;
+}
+
+.lb-table tbody tr:hover { background: var(--surface2); }
+
+.lb-row-me { background: var(--accent-light) !important; }
+
+/* ── Cell types ─────────────────────────────────────────── */
+.lb-rank {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  min-width: 36px;
+}
+
+.lb-player { font-weight: 600; }
+
+.lb-you-badge {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  background: var(--accent);
+  color: #000;
+  padding: 1px 5px;
+  border-radius: 2px;
+  font-weight: 700;
+  vertical-align: middle;
+  margin-left: 5px;
+}
+
+.lb-boss-cell {
+  white-space: nowrap;
+  font-size: 0.82rem;
+}
+
+.lb-molecule {
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  color: var(--accent);
+}
+
+.lb-score {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--success);
+  white-space: nowrap;
+}
+
+.lb-attacks {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.lb-date {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .lb-table { font-size: 0.77rem; }
+  .lb-table th, .lb-table td { padding: 8px 7px; }
+  .lb-title { font-size: 1.2rem; }
+}
