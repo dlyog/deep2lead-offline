@@ -151,6 +151,9 @@ SIDEBAR_FOOTER = """    <div class="sidebar-footer">
       <button id="pwa-install-btn" style="display:none;width:100%;margin-top:8px;padding:5px 0;border-radius:5px;border:1px solid var(--accent,#58a6ff);background:transparent;color:var(--accent,#58a6ff);font-size:0.65rem;font-weight:600;cursor:pointer;letter-spacing:.04em;" title="Install the offline arena">
         &#11015; Install App
       </button>
+      <button data-d2l-update class="nav-label" style="width:100%;margin-top:6px;padding:5px 0;border-radius:5px;border:1px solid var(--muted,#555);background:transparent;color:var(--muted,#888);font-size:0.62rem;font-weight:600;cursor:pointer;letter-spacing:.04em;" title="Clear the cached copy and reload the newest build">
+        &#8635; Update App
+      </button>
       <div class="nav-label" style="font-size:0.62rem;color:var(--muted,#555);margin-top:10px;text-align:center;line-height:1.5;">
         Offline build &middot; no server, no LLM<br>
         <a href="https://www.dlyog.com/responsible-ai" target="_blank" rel="noopener" style="color:var(--accent,#58a6ff);text-decoration:none;">DLYog AI constitution</a>
@@ -199,8 +202,16 @@ def simplify_chrome(html: str, win_threshold: float | None = None) -> str:
     # The service worker is registered at an absolute path, which only works
     # when the bundle is served from a domain root. Relative keeps it working
     # from a subdirectory (GitHub Pages) and from a local folder.
-    html = html.replace("navigator.serviceWorker.register('/sw.js', { scope: '/' })",
-                        "navigator.serviceWorker.register('sw.js', { scope: './' })")
+    # app_update.js owns service-worker registration (it needs
+    # updateViaCache:"none" and an update check on every start). Neutralise the
+    # live site's inline call rather than leaving two registrations racing,
+    # one of which would revalidate sw.js against the HTTP cache.
+    html = html.replace(
+        "navigator.serviceWorker.register('/sw.js', { scope: '/' })",
+        "Promise.resolve(/* registered by app_update.js */)")
+    html = html.replace(
+        "navigator.serviceWorker.register('sw.js', { scope: './' })",
+        "Promise.resolve(/* registered by app_update.js */)")
 
     # The animated discovery loop. Self-contained (its own CSS and markup), so
     # it needs nothing from static/ and survives being re-rendered from the
@@ -208,6 +219,10 @@ def simplify_chrome(html: str, win_threshold: float | None = None) -> str:
     if "pipeline_loop.js" not in html:
         html = html.replace("</body>",
                             '<script src="pipeline_loop.js?b=' + build_stamp()
+                            + '"></script>\n</body>')
+    if "app_update.js" not in html:
+        html = html.replace("</body>",
+                            '<script src="app_update.js?b=' + build_stamp()
                             + '"></script>\n</body>')
 
     # The live page is rendered with the current community record baked in, and
@@ -292,7 +307,7 @@ def build_stamp() -> str:
     """
     h = hashlib.sha256()
     for fname in ("offline_shim.js", "agent_modes.js", "agent_modes.css",
-                  "tour.js", "pipeline_loop.js"):
+                  "tour.js", "pipeline_loop.js", "app_update.js"):
         f = HERE / fname
         if f.is_file():
             h.update(f.read_bytes())

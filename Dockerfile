@@ -11,7 +11,7 @@ COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 
 # Only what the browser needs. build.py, the MCP server and the docs stay out
 # of the image -- see .dockerignore.
-COPY index.html manifest.webmanifest offline_shim.js agent_modes.js agent_modes.css tour.js pipeline_loop.js sw.js /usr/share/nginx/html/
+COPY index.html manifest.webmanifest offline_shim.js agent_modes.js agent_modes.css tour.js pipeline_loop.js app_update.js sw.js /usr/share/nginx/html/
 COPY static/ /usr/share/nginx/html/static/
 COPY data/   /usr/share/nginx/html/data/
 

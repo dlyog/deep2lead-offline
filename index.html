@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="static/css/eval_scorecard.css">
 <link rel="stylesheet" href="static/css/quantum_lab.css">
 
-<link rel="stylesheet" href="agent_modes.css?b=8311d63dfd">
+<link rel="stylesheet" href="agent_modes.css?b=4eb9a0f46e">
 <script>window.D2L_OFFLINE_TARGET = "influenza_na";</script>
 </head>
 <body>
@@ -108,6 +108,9 @@
       </button>
       <button id="pwa-install-btn" style="display:none;width:100%;margin-top:8px;padding:5px 0;border-radius:5px;border:1px solid var(--accent,#58a6ff);background:transparent;color:var(--accent,#58a6ff);font-size:0.65rem;font-weight:600;cursor:pointer;letter-spacing:.04em;" title="Install the offline arena">
         &#11015; Install App
+      </button>
+      <button data-d2l-update class="nav-label" style="width:100%;margin-top:6px;padding:5px 0;border-radius:5px;border:1px solid var(--muted,#555);background:transparent;color:var(--muted,#888);font-size:0.62rem;font-weight:600;cursor:pointer;letter-spacing:.04em;" title="Clear the cached copy and reload the newest build">
+        &#8635; Update App
       </button>
       <div class="nav-label" style="font-size:0.62rem;color:var(--muted,#555);margin-top:10px;text-align:center;line-height:1.5;">
         Offline build &middot; no server, no LLM<br>
@@ -899,7 +902,7 @@ window.GAME_WIN_SCORE = 0.716;  // 0 = boss default
 window.GAME_SIMULATED = true;  // offline demo run
 </script>
 <script src="static/vendor/smiles-drawer.min.js"></script>
-<script src="offline_shim.js?b=8311d63dfd"></script>
+<script src="offline_shim.js?b=4eb9a0f46e"></script>
 <script src="static/js/idb_pending.js"></script>
 <script src="static/js/offline_game_engine.js"></script>
 <script src="static/js/drug_discovery_tips.js"></script>
@@ -1183,7 +1186,7 @@ function showAlert(msg, type = "info") {
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js', { scope: './' })
+    Promise.resolve(/* registered by app_update.js */)
       .catch(err => console.warn('SW registration failed:', err));
   });
 }
@@ -1213,8 +1216,9 @@ if ('serviceWorker' in navigator) {
   });
 })();
 </script>
-<script src="agent_modes.js?b=8311d63dfd"></script>
-<script src="tour.js?b=8311d63dfd"></script>
-<script src="pipeline_loop.js?b=8311d63dfd"></script>
+<script src="agent_modes.js?b=4eb9a0f46e"></script>
+<script src="tour.js?b=4eb9a0f46e"></script>
+<script src="pipeline_loop.js?b=4eb9a0f46e"></script>
+<script src="app_update.js?b=4eb9a0f46e"></script>
 </body>
 </html>
