@@ -81,8 +81,41 @@ That gap is the point of the exercise, not a disclaimer tacked onto it.
 | Blank page, no molecules | You opened `index.html` from disk. Serve it over HTTP — route 3. |
 | `unauthorized` on `docker pull` | The GHCR package is still private. Use route 3. |
 | Port already in use | Change `8778` to any free port in both the command and the URL. |
-| Stale version after an update | Hard-reload (`Cmd/Ctrl + Shift + R`), or clear site data and reload. |
+| Stale version after an update | Click **↻ Update App** in the sidebar. If the page itself looks old (no Update App button), see *Stuck on an old build* below. |
 | Install prompt never appears | Needs Chrome or Edge, and the page must be served over HTTP/HTTPS, not `file://`. |
+
+---
+
+## Stuck on an old build
+
+If you ran an **earlier** version of this app on the same address — `localhost:8778` is the
+one this README has always used — your browser may keep serving that old copy no matter how
+many times you reload, and no matter which container you pull. The old service worker is
+answering from its own cache, and the browser is not re-fetching `sw.js` to notice there is
+a newer one.
+
+Builds from this version onward fix it: the worker is registered with
+`updateViaCache: "none"`, checks for an update on every start, deletes any cache it does not
+own, and fetches the page from the network first and only falls back to the cache when you
+are actually offline. There is also an **↻ Update App** button in the sidebar that clears
+everything and reloads.
+
+But none of that can rescue a browser that is *already* stuck, because the stuck page is the
+one carrying the fix. Break the loop once, by hand:
+
+- **Hard reload** — `Cmd + Shift + R` (macOS) or `Ctrl + Shift + R` (Windows/Linux). This
+  bypasses the service worker for one navigation, which is enough.
+- **Or clear it explicitly** — DevTools → Application → Service Workers → *Unregister*, then
+  Application → Storage → *Clear site data*.
+- **Or paste this in the console** on that page:
+
+  ```js
+  for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+  for (const k of await caches.keys()) await caches.delete(k);
+  location.reload();
+  ```
+
+You only have to do this once per browser.
 
 ---
 
