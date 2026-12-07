@@ -19,6 +19,8 @@
 (function () {
   "use strict";
 
+  var OFFLINE_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M18.4 15.3A4 4 0 0 0 17 8h-1.3A7 7 0 0 0 7 5.5"/><path d="M4.5 9.5A4.5 4.5 0 0 0 6 18h10"/></svg>';
+
   var MODE = (new URLSearchParams(location.search).get("mode") || "solo").toLowerCase();
   if (["solo", "rival", "arena"].indexOf(MODE) < 0) MODE = "solo";
   document.documentElement.setAttribute("data-d2l-mode", MODE);
@@ -117,11 +119,27 @@
         '<p class="rv-note">Replay, not live inference — the agent is choosing ' +
         'from molecules Deep2Lead v2 already generated and scored.</p>' +
       '</div>';
+    // Start collapsed to a title bar. Fully open, the panel lands on top of the
+    // patient case file the player is still reading, and announces a race that
+    // has not started yet. It opens itself on the first scored shot, which is
+    // the moment the agent actually has something to say.
+    el.classList.add("collapsed");
     document.body.appendChild(el);
-    document.getElementById("rvCollapse").addEventListener("click", function () {
+    var collapseBtn = document.getElementById("rvCollapse");
+    collapseBtn.textContent = "+";
+    collapseBtn.addEventListener("click", function () {
       el.classList.toggle("collapsed");
       this.textContent = el.classList.contains("collapsed") ? "+" : "–";
+      opened = true;   // an explicit choice outranks the auto-open
     });
+
+    var opened = false;
+    function revealOnce() {
+      if (opened) return;
+      opened = true;
+      el.classList.remove("collapsed");
+      collapseBtn.textContent = "–";
+    }
 
     function render() {
       document.getElementById("rvBest").textContent = state.best ? pct(state.best) : "—";
@@ -160,6 +178,7 @@
 
     document.addEventListener("d2l:attack", function (e) {
       var d = e.detail || {};
+      revealOnce();
       state.targetId = d.targetId;
       state.threshold = d.threshold;
       if (d.won) { state.humanWon = true; finish(false); }
@@ -199,7 +218,7 @@
       ui.innerHTML =
         '<header class="ar-top">' +
           '<div class="ar-brand"><b>Agent Arena</b><span class="ar-tag">SPECTATOR</span>' +
-            '<span class="ar-offline">\u25CF OFFLINE BUILD</span>' +
+            '<span class="ar-offline" title="Offline build \u2014 no server, no LLM, no live model call">' + OFFLINE_ICON + '</span>' +
             '<button class="ar-info" id="arInfo" type="button" aria-label="Offline build disclaimer" ' +
               'title="What this build is, and what the numbers mean">i</button></div>' +
           '<div class="ar-ctl">' +

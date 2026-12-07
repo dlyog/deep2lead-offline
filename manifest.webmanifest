@@ -1,0 +1,76 @@
+{
+  "name": "Deep2Lead — Offline Discovery Arena",
+  "short_name": "Deep2Lead",
+  "description": "Replay-driven drug discovery arena. Runs with no server, no LLM and no network.",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape-primary",
+  "background_color": "#0d1117",
+  "theme_color": "#00d4ff",
+  "categories": [
+    "games",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "static/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "static/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "static/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "static/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Solo Run",
+      "short_name": "Solo Run",
+      "url": "index.html",
+      "icons": [
+        {
+          "src": "static/images/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "You vs Agent",
+      "short_name": "You vs Agent",
+      "url": "index.html?mode=rival",
+      "icons": [
+        {
+          "src": "static/images/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Agent vs Agent",
+      "short_name": "Agent vs Agent",
+      "url": "index.html?mode=arena",
+      "icons": [
+        {
+          "src": "static/images/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

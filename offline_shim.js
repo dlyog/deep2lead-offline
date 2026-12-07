@@ -23,6 +23,8 @@
 (function () {
   "use strict";
 
+  var OFFLINE_ICON = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M18.4 15.3A4 4 0 0 0 17 8h-1.3A7 7 0 0 0 7 5.5"/><path d="M4.5 9.5A4.5 4.5 0 0 0 6 18h10"/></svg>';
+
   const POOL_URL = "data/pool.json";
   const realFetch = window.fetch.bind(window);
 
@@ -264,30 +266,68 @@
   // at a conference -- but a permanent bar across the bottom of a 3D game is
   // the wrong way to say it. The marker stays visible at all times in the
   // header ("OFFLINE BUILD"); the detail sits one click away behind it.
+  var HF = "https://huggingface.co/";
   var DISCLAIMER_HTML =
     '<div class="d2ld-back" data-d2ld-close></div>' +
     '<div class="d2ld-box" role="dialog" aria-modal="true" aria-labelledby="d2ldTitle">' +
       '<button class="d2ld-x" data-d2ld-close aria-label="Close">\u00d7</button>' +
       '<div class="d2ld-tag">OFFLINE BUILD</div>' +
       '<h2 id="d2ldTitle">What you are looking at</h2>' +
+
+      '<p class="d2ld-lede">This is a <em>learning tool</em>, not drug discovery. ' +
+        'Nothing is being discovered while you play. You are exploring a fixed ' +
+        'set of molecules that a pipeline produced earlier, so you can see how ' +
+        'lead optimisation behaves &mdash; the dead ends, the rare jumps, the ' +
+        'gap between a good score and a real drug.</p>' +
+
+      '<h3>Where these molecules came from</h3>' +
+      '<p class="d2ld-step"><b>1 &middot; Generated.</b> A Deep2Lead agent runs on ' +
+        'our own servers on a regular schedule and asks our fine-tuned model for ' +
+        'new candidates &mdash; ' +
+        '<a href="' + HF + 'dlyog/gemma-cure" target="_blank" rel="noopener">' +
+        'dlyog/gemma-cure</a>, published openly on Hugging&nbsp;Face.</p>' +
+      '<p class="d2ld-step"><b>2 &middot; Scored.</b> Each candidate is run through ' +
+        'public hosted models: ' +
+        '<a href="' + HF + 'ibm-research/biomed.omics.bl.sm.ma-ted-458m" ' +
+        'target="_blank" rel="noopener">IBM MAMMAL</a> for predicted binding, with ' +
+        '<a href="' + HF + 'google/cellgemma-e4b" target="_blank" rel="noopener">' +
+        'Google CellGemma</a> being brought in for predicted cell response. ' +
+        'RDKit supplies drug-likeness and synthetic accessibility.</p>' +
+      '<p class="d2ld-step"><b>3 &middot; Filtered, then shipped to you.</b> Only ' +
+        'molecules against well-studied, safe teaching targets are bundled into ' +
+        'this app. That filtering is deliberate, and it is why this build cannot ' +
+        'design something new on demand.</p>' +
+
+      '<h3>The honest caveats</h3>' +
       '<dl>' +
         '<dt>Replay, not live inference.</dt>' +
-        '<dd>Every molecule and binding score here is real output from the ' +
-          'Deep2Lead&nbsp;v2 pipeline &mdash; a fine-tuned generator and the ' +
-          'IBM&nbsp;MAMMAL binding model &mdash; <em>replayed</em> from a bundled ' +
-          'dataset. No model runs in this app.</dd>' +
+        '<dd>No model runs in this app at all. Every score you see was computed ' +
+          'ahead of time and bundled. That is what lets it work with no network ' +
+          'and no GPU.</dd>' +
         '<dt>pKd is an estimate.</dt>' +
         '<dd>A model prediction, never a measured Ki or IC50.</dd>' +
+        '<dt>Clearing the bar is not a discovery.</dt>' +
+        '<dd>It means you found a molecule already in the bundle whose ' +
+          '<em>predicted</em> score beats the known drug. Nothing here has been ' +
+          'measured in a laboratory, and a predicted binder stays a hypothesis ' +
+          'until a wet lab says otherwise.</dd>' +
         '<dt>The agents are search policies.</dt>' +
-        '<dd>In the agent modes both sides search the same fixed corpus. They ' +
-          'differ in how they search it, not in the model behind them.</dd>' +
+        '<dd>In the agent modes both sides search the same fixed bundle. They ' +
+          'differ in how they search it, not in the model behind them. There is ' +
+          'no model behind them.</dd>' +
         '<dt>Educational use only.</dt>' +
-        '<dd>Deep2Lead prioritises computational candidates for learning and ' +
-          'early research. Scores are not medical advice, clinical validation, ' +
-          'safety evidence, manufacturing evidence, or a replacement for ' +
-          'laboratory research. All third-party trademarks belong to their ' +
-          'owners; no affiliation or endorsement is implied.</dd>' +
+        '<dd>Scores are not medical advice, clinical validation, safety evidence, ' +
+          'manufacturing evidence, or a replacement for laboratory research. All ' +
+          'third-party trademarks belong to their owners; no affiliation or ' +
+          'endorsement is implied.</dd>' +
       '</dl>' +
+
+      '<h3>This app improves over time</h3>' +
+      '<p class="d2ld-step">As the server agent finds better molecules, we publish ' +
+        'refreshed datasets to the public repository. To pick them up, pull the ' +
+        'repo and rebuild &mdash; your copy then plays against a better corpus. ' +
+        'The app itself never phones home to get them.</p>' +
+
       '<p class="d2ld-foot">Real-time generative design is available under ' +
         'contract, not in this build. &middot; ' +
         '<a href="https://www.dlyog.com/responsible-ai" target="_blank" rel="noopener">' +
@@ -305,7 +345,13 @@
     '#d2lDisclaimer .d2ld-x{position:absolute;top:12px;right:14px;width:28px;height:28px;border-radius:8px;' +
       'border:1px solid #22304d;background:transparent;color:#e8eefc;font-size:17px;line-height:1;cursor:pointer}' +
     '#d2lDisclaimer .d2ld-tag{font-size:10.5px;font-weight:700;letter-spacing:.11em;color:#f6ad55}' +
-    '#d2lDisclaimer h2{margin:7px 0 14px;font-size:19px;line-height:1.3}' +
+    '#d2lDisclaimer h2{margin:7px 0 12px;font-size:19px;line-height:1.3}' +
+    '#d2lDisclaimer h3{margin:20px 0 8px;font-size:12px;letter-spacing:.07em;' +
+      'text-transform:uppercase;color:#8fa3c4;font-weight:700}' +
+    '#d2lDisclaimer .d2ld-lede{margin:0 0 4px;color:#cdd9ee;font-size:13.5px}' +
+    '#d2lDisclaimer .d2ld-lede em{color:#f6ad55;font-style:normal;font-weight:650}' +
+    '#d2lDisclaimer .d2ld-step{margin:0 0 9px;color:#aebdd6;font-size:13px}' +
+    '#d2lDisclaimer .d2ld-step b{color:#e8eefc;font-weight:650}' +
     '#d2lDisclaimer dt{font-weight:650;color:#f6ad55;margin-top:13px}' +
     '#d2lDisclaimer dd{margin:2px 0 0;color:#aebdd6;font-size:13.5px}' +
     '#d2lDisclaimer dd em{color:#fff;font-style:normal;font-weight:600}' +
@@ -342,6 +388,9 @@
 
   // Put the opener next to the offline marker in the page header.
   function addInfoButton() {
+    // tour.js builds the header cluster (offline mark, Tour, (i)). Only fall
+    // back to the inline button if that file is absent.
+    if (document.getElementById("d2lCtl")) return;
     var badge = document.getElementById("gameModeBadge");
     if (!badge || document.getElementById("d2lInfoBtn")) return;
     var b = document.createElement("button");
@@ -368,7 +417,11 @@
       document.querySelectorAll("*").forEach(function (el) {
         if (el.children.length === 0 &&
             /ONLINE\s*VERIFIED/i.test(el.textContent || "")) {
-          el.textContent = "\u25CF OFFLINE BUILD";
+          // An icon, not the words: spelled out, the marker was wide enough
+          // to push the (i) button onto a second line and to sit under the
+          // game's fixed fullscreen button. The words live in the tooltip.
+          el.innerHTML = OFFLINE_ICON;
+          el.title = "Offline build \u2014 no server, no LLM, no live model call";
           el.style.filter = "grayscale(1)";
         }
         if (el.children.length === 0 && /^ONLINE LAB$/i.test((el.textContent || "").trim())) {

@@ -230,3 +230,10 @@
   display: block; color: var(--am-muted); font-size: 10.5px;
   font-weight: 400; line-height: 1.35; margin-top: 1px;
 }
+
+/* Online-only links in the offline sidebar.
+   Dimmed so they read as a different class of thing from the play modes,
+   which work with no connection at all. */
+.sidebar-nav .d2l-online-link { opacity: .72; }
+.sidebar-nav .d2l-online-link:hover { opacity: 1; }
+.sidebar-nav .d2l-online-link small { color: var(--muted, #6b7280); }
