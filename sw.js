@@ -9,10 +9,11 @@
  * API calls are never cached: the shim answers those in the page, and a
  * cached game response would replay the same molecule forever.
  */
-const CACHE = "d2l-offline-arena-v4";
+const CACHE = "d2l-offline-arena-v11";
 const CORE = [
-  "./", "./index.html", "./offline_shim.js", "./data/pool.json",
-  "./agent_modes.js", "./agent_modes.css",
+  "./", "./index.html", "./manifest.webmanifest", "./offline_shim.js", "./data/pool.json",
+  "./static/images/icon-192.png", "./static/images/icon-512.png",
+  "./agent_modes.js", "./agent_modes.css", "./tour.js", "./pipeline_loop.js",
   "./static/vendor/three.min.js", "./static/vendor/smiles-drawer.min.js",
   "./static/js/game_battle_3d.js", "./static/css/game_battle_3d.css",
 ];

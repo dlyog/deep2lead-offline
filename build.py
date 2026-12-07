@@ -24,6 +24,7 @@ sidebar instead. Nothing offline should advertise a page that 404s.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import pathlib
 import re
@@ -105,8 +106,39 @@ SIDEBAR_NAV = """    <div class="sidebar-nav d2l-modes">
       <a href="index.html?mode=rival" data-mode="rival" class="d2l-mode-link" title="Play with an agent">
         <span class="nav-icon">&#128752;&#65039;</span><span class="nav-label">You vs Agent<small>An agent races you to the bar</small></span>
       </a>
-      <a href="index.html?mode=arena" data-mode="arena" class="d2l-mode-link" title="Watch two agents play">
-        <span class="nav-icon">&#129302;</span><span class="nav-label">Agent vs Agent<small>Two agents play, you watch</small></span>
+
+      <!--
+        Agent Arena is not a third play mode and listing it as one was wrong.
+        Solo Run and You vs Agent are the same 3D game with the same controls;
+        the arena replaces that view entirely with a side-by-side panel and
+        takes the controls away. Shown as a peer of the two play modes it reads
+        as a bug -- the player clicks a third "mode" and lands somewhere that
+        looks like a different product.
+
+        So it keeps its own section and is labelled for what it is: something
+        to watch, not something to play.
+      -->
+      <div class="nav-section-label">Visualizer</div>
+      <a href="index.html?mode=arena" data-mode="arena" class="d2l-mode-link" title="Watch two agents search">
+        <span class="nav-icon">&#129302;</span><span class="nav-label">Agent Arena<small>Watch two agents search &middot; no controls</small></span>
+      </a>
+
+      <!--
+        The same Learn and Research sections the online site has, so the two
+        read as one product rather than two apps. They are marked as needing a
+        connection because this build genuinely cannot serve them -- an
+        unmarked link that fails on a plane is worse than no link.
+      -->
+      <div class="nav-section-label">Learn</div>
+      <a href="#" data-d2l-pipeline class="d2l-mode-link" title="The five-step discovery loop">
+        <span class="nav-icon">&#128300;</span><span class="nav-label">How It Works<small>The discovery loop &middot; offline</small></span>
+      </a>
+      <a href="https://deep2lead.dlyog.com/learn" target="_blank" rel="noopener" class="d2l-online-link" title="Learning Hub (needs a connection)">
+        <span class="nav-icon">&#129517;</span><span class="nav-label">Learning Hub<small>Online</small></span>
+      </a>
+      <div class="nav-section-label">Research</div>
+      <a href="https://deep2lead.dlyog.com/papers" target="_blank" rel="noopener" class="d2l-online-link" title="Research Papers (needs a connection)">
+        <span class="nav-icon">&#128196;</span><span class="nav-label">Research Papers<small>Online</small></span>
       </a>
     </div>
 """
@@ -170,6 +202,14 @@ def simplify_chrome(html: str, win_threshold: float | None = None) -> str:
     html = html.replace("navigator.serviceWorker.register('/sw.js', { scope: '/' })",
                         "navigator.serviceWorker.register('sw.js', { scope: './' })")
 
+    # The animated discovery loop. Self-contained (its own CSS and markup), so
+    # it needs nothing from static/ and survives being re-rendered from the
+    # live site. Opened by anything carrying data-d2l-pipeline.
+    if "pipeline_loop.js" not in html:
+        html = html.replace("</body>",
+                            '<script src="pipeline_loop.js?b=' + build_stamp()
+                            + '"></script>\n</body>')
+
     # The live page is rendered with the current community record baked in, and
     # the game seeds the player's "best" from it. Offline there is no community:
     # that leaves the run opening at someone else's 73.5% with a "WINNING!" badge
@@ -200,6 +240,14 @@ def simplify_chrome(html: str, win_threshold: float | None = None) -> str:
                         '<meta name="apple-mobile-web-app-capable" content="yes">\n'
                         '<meta name="mobile-web-app-capable" content="yes">')
 
+    # Stripping an element leaves the page's own scripts reaching for it. The
+    # welcome modal did exactly that -- removing its dead "Learning Hub" link
+    # made getElementById("gcWelcomePaper").addEventListener throw, which also
+    # killed the click-outside-to-dismiss handler on the line after it. Make
+    # every such lookup null-safe rather than chase them one at a time.
+    html = re.sub(r'(document\.getElementById\(("|\')[^)]+\2\))\.addEventListener',
+                  r"\1?.addEventListener", html)
+
     # A help chat that cannot reach a model would just be a broken widget.
     html = re.sub(r'\s*<script src="static/js/help_chat\.js"></script>', "", html)
     html = re.sub(r'\s*<link rel="stylesheet" href="static/css/help_chat\.css"[^>]*>', "", html)
@@ -210,8 +258,12 @@ def inject_modes(html: str) -> str:
     """Add the agent-mode stylesheet and script."""
     if "agent_modes.js" in html:
         return html
-    html = html.replace("</head>", '<link rel="stylesheet" href="agent_modes.css">\n</head>')
-    return html.replace("</body>", '<script src="agent_modes.js"></script>\n</body>')
+    b = build_stamp()
+    html = html.replace("</head>",
+        '<link rel="stylesheet" href="agent_modes.css?b=' + b + '">\n</head>')
+    return html.replace("</body>",
+        '<script src="agent_modes.js?b=' + b + '"></script>\n'
+        '<script src="tour.js?b=' + b + '"></script>\n</body>')
 
 
 def inject_shim(html: str) -> str:
@@ -224,10 +276,72 @@ def inject_shim(html: str) -> str:
     if "offline_shim.js" in html:
         return html
     tag = ('<script src="static/vendor/smiles-drawer.min.js"></script>\n'
-           '<script src="offline_shim.js"></script>\n')
+           '<script src="offline_shim.js?b=' + build_stamp() + '"></script>\n')
     # Ahead of the first game script, whichever it happens to be.
     m = re.search(r'<script src="static/js/[^"]+"></script>', html)
     return html[:m.start()] + tag + html[m.start():] if m else html.replace("</body>", tag + "</body>")
+
+
+def build_stamp() -> str:
+    """Short hash of the app's own JS/CSS, used to bust browser caches.
+
+    index.html is served no-cache, so changing the query on these three tags is
+    enough to guarantee a rebuilt app never runs against a stale cached script.
+    Without it, any browser that cached a previous build keeps serving it until
+    the cache expires -- which is how a fixed bug appears to come back.
+    """
+    h = hashlib.sha256()
+    for fname in ("offline_shim.js", "agent_modes.js", "agent_modes.css",
+                  "tour.js", "pipeline_loop.js"):
+        f = HERE / fname
+        if f.is_file():
+            h.update(f.read_bytes())
+    return h.hexdigest()[:10]
+
+
+def write_manifest() -> str:
+    """Emit an offline manifest and return the filename index.html should link.
+
+    The game's own static/manifest.json is the live site's: start_url points at
+    /game/pathohunt-3d, which does not exist here. Installed, the app opened on
+    a 404 -- masked in the container by nginx's SPA fallback, but a hard 404 on
+    the native server. Everything here is relative so the build also works when
+    it is served from a subpath, and the icon purposes are split because Chrome
+    warns that "any maskable" on one entry renders badly on some platforms.
+    """
+    name = "manifest.webmanifest"
+    modes = [("Solo Run", "index.html"),
+             ("You vs Agent", "index.html?mode=rival"),
+             ("Agent vs Agent", "index.html?mode=arena")]
+    icons = []
+    for size in (192, 512):
+        src = f"static/images/icon-{size}.png"
+        for purpose in ("any", "maskable"):
+            icons.append({"src": src, "sizes": f"{size}x{size}",
+                          "type": "image/png", "purpose": purpose})
+    doc = {
+        "name": "Deep2Lead — Offline Discovery Arena",
+        "short_name": "Deep2Lead",
+        "description": "Replay-driven drug discovery arena. Runs with no server, "
+                       "no LLM and no network.",
+        "start_url": "index.html",
+        "scope": "./",
+        "display": "standalone",
+        "orientation": "landscape-primary",
+        "background_color": "#0d1117",
+        "theme_color": "#00d4ff",
+        "categories": ["games", "education"],
+        "icons": icons,
+        "shortcuts": [
+            {"name": n, "short_name": n, "url": u,
+             "icons": [{"src": "static/images/icon-192.png", "sizes": "192x192"}]}
+            for n, u in modes
+        ],
+    }
+    (HERE / name).write_text(json.dumps(doc, indent=2, ensure_ascii=False) + "\n",
+                             encoding="utf-8")
+    print(f"  manifest: wrote {name} (start_url=index.html)")
+    return name
 
 
 def main() -> int:
@@ -263,6 +377,10 @@ def main() -> int:
     if "game_battle_3d.js" not in html:
         print("  ! that page does not look like the battle page", file=sys.stderr)
         return 1
+
+    manifest = write_manifest()
+    html = re.sub(r'<link rel="manifest" href="[^"]*">',
+                  f'<link rel="manifest" href="{manifest}">', html)
 
     html = vendor_fonts(html)
     html = rewrite_assets(html)

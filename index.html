@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Discovery Arena — Deep2Lead</title>
   <!-- PWA -->
-  <link rel="manifest" href="static/manifest.json">
+  <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#00d4ff">
   <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="static/css/eval_scorecard.css">
 <link rel="stylesheet" href="static/css/quantum_lab.css">
 
-<link rel="stylesheet" href="agent_modes.css">
+<link rel="stylesheet" href="agent_modes.css?b=8311d63dfd">
 <script>window.D2L_OFFLINE_TARGET = "influenza_na";</script>
 </head>
 <body>
@@ -64,8 +64,39 @@
       <a href="index.html?mode=rival" data-mode="rival" class="d2l-mode-link" title="Play with an agent">
         <span class="nav-icon">&#128752;&#65039;</span><span class="nav-label">You vs Agent<small>An agent races you to the bar</small></span>
       </a>
-      <a href="index.html?mode=arena" data-mode="arena" class="d2l-mode-link" title="Watch two agents play">
-        <span class="nav-icon">&#129302;</span><span class="nav-label">Agent vs Agent<small>Two agents play, you watch</small></span>
+
+      <!--
+        Agent Arena is not a third play mode and listing it as one was wrong.
+        Solo Run and You vs Agent are the same 3D game with the same controls;
+        the arena replaces that view entirely with a side-by-side panel and
+        takes the controls away. Shown as a peer of the two play modes it reads
+        as a bug -- the player clicks a third "mode" and lands somewhere that
+        looks like a different product.
+
+        So it keeps its own section and is labelled for what it is: something
+        to watch, not something to play.
+      -->
+      <div class="nav-section-label">Visualizer</div>
+      <a href="index.html?mode=arena" data-mode="arena" class="d2l-mode-link" title="Watch two agents search">
+        <span class="nav-icon">&#129302;</span><span class="nav-label">Agent Arena<small>Watch two agents search &middot; no controls</small></span>
+      </a>
+
+      <!--
+        The same Learn and Research sections the online site has, so the two
+        read as one product rather than two apps. They are marked as needing a
+        connection because this build genuinely cannot serve them -- an
+        unmarked link that fails on a plane is worse than no link.
+      -->
+      <div class="nav-section-label">Learn</div>
+      <a href="#" data-d2l-pipeline class="d2l-mode-link" title="The five-step discovery loop">
+        <span class="nav-icon">&#128300;</span><span class="nav-label">How It Works<small>The discovery loop &middot; offline</small></span>
+      </a>
+      <a href="https://deep2lead.dlyog.com/learn" target="_blank" rel="noopener" class="d2l-online-link" title="Learning Hub (needs a connection)">
+        <span class="nav-icon">&#129517;</span><span class="nav-label">Learning Hub<small>Online</small></span>
+      </a>
+      <div class="nav-section-label">Research</div>
+      <a href="https://deep2lead.dlyog.com/papers" target="_blank" rel="noopener" class="d2l-online-link" title="Research Papers (needs a connection)">
+        <span class="nav-icon">&#128196;</span><span class="nav-label">Research Papers<small>Online</small></span>
       </a>
     </div>
 
@@ -858,17 +889,17 @@ window.GAME_PATIENT_STORY = {"age": 7, "condition": "Influenza A H3N2 with respi
 window.GAME_MUTATION_POOL = [{"description": "NA activates membrane efflux pumps, expelling small molecules before they can bind.", "effect_type": "efflux_pump", "icon": "\ud83d\udca8", "id": "na_efflux", "name": "Efflux Activator"}, {"description": "A single point mutation reshapes the active site, reducing oseltamivir-like binding by 1000\u00d7.", "effect_type": "binding_mutation", "icon": "\ud83d\udd00", "id": "na_r292k", "name": "R292K Resistance"}];
 window.GAME_PHASE2_TAUNT = "My R292K variant laughs at your Tamiflu analogues. Evolve or fail.";
 window.GAME_PHASE3_TAUNT = "Pandemic mode engaged. Every cell in this body is a factory now.";
-window.WINS_COUNT = 18;
+window.WINS_COUNT = 19;
 window.TUTORIAL_ACTIVE = false;
 window.GC_ATTACK_CAPACITY = 1;
 window.GC_ATTACK_ASYNC_ENABLED = false;
 window.GC_POLL_INTERVAL_MS = 3000;
 window.GAME_MAX_FIRES = 10;   // player-chosen run length (5–20)
 window.GAME_WIN_SCORE = 0.716;  // 0 = boss default
-window.GAME_SIMULATED = false;  // offline demo run
+window.GAME_SIMULATED = true;  // offline demo run
 </script>
 <script src="static/vendor/smiles-drawer.min.js"></script>
-<script src="offline_shim.js"></script>
+<script src="offline_shim.js?b=8311d63dfd"></script>
 <script src="static/js/idb_pending.js"></script>
 <script src="static/js/offline_game_engine.js"></script>
 <script src="static/js/drug_discovery_tips.js"></script>
@@ -1182,6 +1213,8 @@ if ('serviceWorker' in navigator) {
   });
 })();
 </script>
-<script src="agent_modes.js"></script>
+<script src="agent_modes.js?b=8311d63dfd"></script>
+<script src="tour.js?b=8311d63dfd"></script>
+<script src="pipeline_loop.js?b=8311d63dfd"></script>
 </body>
 </html>
